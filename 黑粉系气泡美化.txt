@@ -1,0 +1,102 @@
+/* ==========================================================================
+ 更小尺寸：黑底白字 + 黑粉描边 + 可爱贴纸
+========================================================================== */
+:root {
+  --font-comic: 'Comic Neue', 'ZCOOL KuaiLe', cursive;
+  --bubble-radius: 8px;
+  --bubble-padding: 6px 10px;
+  --bubble-border-width: 1.5px;
+  --bubble-bg: #000;
+  --bubble-text: #fff;
+  --border-color-main: #000;
+  --border-color-accent: #ff77a9;
+}
+/* 基础结构 */
+.message-bubble {
+  display: flex;
+  max-width: 80%;
+  margin: 4px;
+  font-family: var(--font-comic);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.message-bubble.ai {
+  align-self: flex-start;
+  flex-direction: row;
+}
+.message-bubble.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.message-bubble .content {
+  background: var(--bubble-bg);
+  color: var(--bubble-text);
+  padding: var(--bubble-padding);
+  border-radius: var(--bubble-radius);
+  border: var(--bubble-border-width) solid var(--border-color-main);
+  box-shadow:
+    1.5px 1.5px 0 var(--border-color-main),
+    -1.5px -1.5px 0 var(--border-color-accent),
+    3px 3px 0 var(--border-color-accent);
+  position: relative;
+  animation: bubble-in 0.3s ease-out forwards;
+}
+/*  爆炸描边 */
+.message-bubble .content::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: 1.5px dashed var(--border-color-main);
+  border-radius: 10px 4px 10px 4px;
+  z-index: -1;
+  box-shadow:
+    0 0 0 1.5px var(--border-color-accent),
+    2px 2px 0 var(--border-color-main);
+}
+/*  可爱贴纸 emoji */
+.message-bubble.ai .content::after {
+  content: '✨';
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  font-size: 10px;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+.message-bubble.user .content::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  font-size: 10px;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+/* ✨ 悬浮动效 */
+.message-bubble .content:hover {
+  transform: scale(1.03) translateY(-2px);
+}
+/* ️ 入场动画 */
+@keyframes bubble-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+/*  手机适配 */
+@media (max-width: 480px) {
+  .message-bubble {
+    max-width: 95%;
+  }
+  .message-bubble .content {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+}
